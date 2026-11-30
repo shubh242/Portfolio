@@ -3,27 +3,27 @@ import styles from "@/styles/AboutPage.module.css";
 const skillGroups: { category: string; items: string[] }[] = [
 	{
 		category: "Languages",
-		items: ["Java", "Python", "Go", "Kotlin", "TypeScript", "JavaScript", "SQL", "C++", "Apex"],
+		items: ["Python", "TypeScript", "JavaScript", "Java", "Kotlin", "Go", "SQL", "Apex"],
 	},
 	{
 		category: "Backend & APIs",
-		items: ["FastAPI", "Node.js", "Express", "Django", "REST", "gRPC", "GraphQL", "WebSockets"],
+		items: ["FastAPI", "Flask", "Node.js", "Express", "Django", "REST APIs", "GraphQL", "WebSockets", "Microservices"],
+	},
+	{
+		category: "Frontend",
+		items: ["React", "Next.js", "Angular", "Lightning Web Components"],
 	},
 	{
 		category: "Cloud & DevOps",
-		items: ["AWS (ECS, S3, Lambda, DynamoDB, Textract, CDK)", "Docker", "Kubernetes", "Terraform", "CI/CD"],
+		items: ["AWS", "ECS", "S3", "Lambda", "DynamoDB", "Textract", "Bedrock", "Docker", "Kubernetes", "Terraform", "CI/CD"],
 	},
 	{
-		category: "Databases & Streaming",
-		items: ["PostgreSQL", "MongoDB", "Redis", "Kafka", "DynamoDB", "Message Queues (DLQ)"],
+		category: "Data & Messaging",
+		items: ["PostgreSQL", "MongoDB", "Redis", "Kafka", "SQS", "Qdrant", "FAISS"],
 	},
 	{
-		category: "AI / ML & Agents",
-		items: ["LangChain", "RAG", "Vector Search", "Tool Calling", "MCP", "Qdrant", "Pinecone"],
-	},
-	{
-		category: "Architecture & Observability",
-		items: ["Distributed Systems", "Microservices", "Event-Driven", "Concurrency Control", "Fault Tolerance", "Prometheus", "Grafana"],
+		category: "AI Engineering",
+		items: ["AI Agents", "MCP", "Tool Calling", "RAG", "Vector Search", "Embeddings", "LLM Evaluation", "Model Inference"],
 	},
 ];
 
@@ -38,21 +38,25 @@ const AboutPage = () => {
 					<section className={styles.section}>
 						<p className={styles.paragraph}>
 							Hey! I&apos;m a software engineer based in the Bay
-							Area, California.
+							Area, California. I enjoy building backend systems,
+							cloud infrastructure, and AI-powered applications
+							that solve real engineering problems.
 						</p>
 						<p className={styles.paragraph}>
-							I like building backend systems and, more recently,
-							the applied-AI tooling that sits on top of them, the
-							place those two meet is where the interesting work
-							happens: agents that actually do something useful,
-							retrieval that&apos;s measured rather than assumed,
-							and queues that survive their own failures. My path so
-							far has been Deloitte → Amazon → SJSU, with a track
-							record across Kotlin, Java, Python, and TypeScript,
-							building high-availability services on AWS with
-							DynamoDB, S3, Docker, and Kubernetes. I care about
-							systems that are honest about their failure modes and
-							measured instead of vibes.
+							My experience spans production engineering at Amazon
+							and Deloitte, along with LLM reliability and
+							reproducibility research at San José State
+							University. I&apos;ve worked on document-processing
+							automation, asynchronous services, API integrations,
+							AI agents, retrieval systems, and evaluation
+							infrastructure.
+						</p>
+						<p className={styles.paragraph}>
+							I care about building systems that are reliable,
+							measurable, and maintainable, whether that&apos;s
+							reducing processing latency, automating complex
+							workflows, or understanding how AI systems behave
+							when their inputs change.
 						</p>
 					</section>
 
@@ -60,49 +64,68 @@ const AboutPage = () => {
 						<h2 className={styles.sectionTitle}>Experience</h2>
 
 						<div className={styles.experienceBlock}>
-							<p className={styles.highlight}>Amazon</p>
+							<p className={styles.highlight}>
+								San José State University
+							</p>
 							<p className={styles.roleLocation}>
-								Seattle, WA, Software Engineering Intern (May 2025
-								– August 2025)
+								Research Assistant | San Jose, CA · August 2026 – Present
 							</p>
 							<ul className={styles.bulletList}>
 								<li>
-									Designed and built a cloud-native, automated
-									I-9 document-processing service on AWS ECS,
-									Textract, DynamoDB, and S3, owning end-to-end
-									system design from requirements gathering and
-									workflow modeling to SLA definition.
+									Engineered a Python-based LLM evaluation
+									framework supporting controlled prompt
+									experiments across OpinionQA and SimpleQA
+									Verified, with automated inference, response
+									scoring, and reproducible experiment logging.
 								</li>
 								<li>
-									Refactored fragmented legacy sequential scripts
-									into an optimized ECS pipeline, using Kotlin
-									coroutines for asynchronous batch processing
-									across OCR, document retrieval, and extraction,
-									boosting throughput 65% while improving fault
-									tolerance and eliminating manual triggers.
+									Developed LLM evaluation and observability
+									workflows for response consistency, semantic
+									drift, factual correctness, and framing
+									sensitivity, incorporating scientific
+									preflight checks and human-adjudication
+									support.
 								</li>
 								<li>
-									Provisioned the full stack as
-									infrastructure-as-code with AWS CDK (ECS, S3,
-									Textract, DynamoDB, CloudWatch), adding custom
-									error handling, deduplication, real-time
-									monitoring, performance dashboards, and
-									automated recovery workflows.
+									Designed a 1,350-generation benchmark across 3
+									target LLMs and 2 datasets, validating the
+									research infrastructure through 189 automated
+									tests and controlled Gemini experiments.
+								</li>
+							</ul>
+						</div>
+						<br />
+
+						<div className={styles.experienceBlock}>
+							<p className={styles.highlight}>Amazon</p>
+							<p className={styles.roleLocation}>
+								Software Engineering Intern | Seattle, WA · May
+								2025 – August 2025
+							</p>
+							<ul className={styles.bulletList}>
+								<li>
+									Owned end-to-end architecture, implementation,
+									and production launch of an AWS-native I-9
+									verification pipeline, reducing processing
+									turnaround by 71% and replacing manual handoffs
+									across three teams.
 								</li>
 								<li>
-									Cut manual effort 70–80% by replacing manual
-									handoffs between service and dev teams with full
-									workflow automation and structured, API-driven
-									compliance reporting across thousands of records
-									weekly.
+									Reduced OCR latency by 65% using bounded Kotlin
+									coroutines for concurrent document retrieval,
+									Textract processing, and data extraction.
 								</li>
 								<li>
-									Partnered with compliance, security, and
-									HR-tech teams through design and code reviews;
-									reverse-engineered and handled edge cases like
-									CHNV and international-student workflows, and
-									documented architecture decisions and
-									performance benchmarks.
+									Engineered a fault-tolerant, event-driven
+									pipeline using AWS ECS, S3, EventBridge, and
+									CloudWatch to process 1M+ records under a 3 TPS
+									API constraint, with idempotency, exponential
+									backoff, and recovery mechanisms.
+								</li>
+								<li>
+									Centralized document metadata in DynamoDB and
+									automated S3 compliance reporting, reducing
+									manual lookup effort by 75%.
 								</li>
 							</ul>
 						</div>
@@ -111,44 +134,31 @@ const AboutPage = () => {
 						<div className={styles.experienceBlock}>
 							<p className={styles.highlight}>Deloitte USI</p>
 							<p className={styles.roleLocation}>
-								Mumbai, India, Software Engineer (September 2022 –
-								June 2024)
+								Software Engineer | Mumbai, India · September 2022
+								– June 2024
 							</p>
 							<ul className={styles.bulletList}>
 								<li>
-									Optimized Lightning Web Components on the
-									Salesforce Digital Experience platform,
-									implementing complex business logic and cutting
-									computation time 75–80% with seamless data
-									integration.
+									Cut computation time by 75% and improved
+									responsiveness for 20K+ active users by
+									refactoring full-stack CRM workflows across
+									Lightning Web Components and Apex.
 								</li>
 								<li>
-									Wrote robust Apex backing the LWCs with
-									comprehensive test classes at 90–100% coverage,
-									minimizing and gracefully handling errors for
-									regression-safe deployments.
+									Engineered backend services and REST/SOAP API
+									integrations, maintaining 90% automated test
+									coverage across production releases.
 								</li>
 								<li>
-									Led the transformation of a customized
-									analytics solution to Salesforce CRM Analytics
-									(CRMA), designing interactive dashboards for
-									20,000+ client associates and managers and
-									orchestrating data pipelines over 250,000
-									records with automated, low-touch processing.
+									Modernized legacy reporting into self-service
+									analytics dashboards adopted by 50K+ users,
+									improving access to operational insights across
+									global business teams.
 								</li>
 								<li>
-									Built advanced CRMA features, an embedded LWC
-									component, flexible column selection, and record
-									action link-outs, reducing user time and effort
-									50–60%.
-								</li>
-								<li>
-									Drove agile delivery (sprint planning, point
-									estimation, stakeholder sprint-review demos) and
-									introduced a pre-deployment story-validation
-									checklist that cut post-deployment bugs; earned
-									an Applause Award for delivering complex CRMA
-									requirements.
+									Optimized data pipelines processing 250K+
+									records, reducing execution time by 50% and
+									eliminating 15+ hours of manual work weekly.
 								</li>
 							</ul>
 						</div>
@@ -177,20 +187,19 @@ const AboutPage = () => {
 
 						<div className={styles.educationBlock}>
 							<p className={styles.highlight}>
-								Master of Science, Computer Science
+								Master of Science in Computer Science
 							</p>
 							<p className={styles.roleLocation}>
-								San Jose State University, San Jose, CA, 2024 –
-								2026
+								San José State University, San Jose, CA · May 2026
 							</p>
 						</div>
 
 						<div className={styles.educationBlock}>
 							<p className={styles.highlight}>
-								Bachelor of Engineering, Computer Science
+								Bachelor of Engineering in Computer Science
 							</p>
 							<p className={styles.roleLocation}>
-								University of Mumbai, Mumbai, India, 2018 – 2022
+								University of Mumbai, Mumbai, India · May 2022
 							</p>
 						</div>
 					</section>

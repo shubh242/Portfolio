@@ -5,18 +5,18 @@ import { projects } from "@/data/projects";
 import styles from "@/styles/HomePage.module.css";
 
 export default function HomePage() {
-  const featured = projects.filter((project) => ["agentforge", "llm-brittleness"].includes(project.slug));
+  const featured = projects.filter((project) => ["agentforge", "clinicops-copilot", "llm-brittleness"].includes(project.slug));
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="intro-heading">
         <div>
           <p className={styles.eyebrow}>Shubh Sanghvi / Bay Area, California</p>
           <h1 id="intro-heading" className={styles.heading}>Backend systems.<br /><span>Applied AI.</span><br />Engineering that holds up.</h1>
-          <p className={styles.bio}>I build reliable backend services, document-processing pipelines, and AI tools grounded in evidence—not just a compelling demo.</p>
-          <p className={styles.credentials}>Software Engineering Intern at Amazon · Software Engineer at Deloitte · M.S. Computer Science, SJSU</p>
+          <p className={styles.bio}>I build reliable backend systems and AI-powered applications, from cloud-native automation at Amazon to MCP-based agents and LLM evaluation infrastructure. I focus on building systems that are measurable, resilient, and useful beyond the demo.</p>
+          <p className={styles.credentials}>Research Assistant at San José State University · Former Amazon Software Engineering Intern · Former Deloitte Software Engineer · M.S. Computer Science</p>
           <div className={styles.actions}>
             <Link className={styles.primary} href="/projects">Explore my work <VscArrowRight aria-hidden="true" /></Link>
-            <Link className={styles.secondary} href="/resume"><VscFilePdf aria-hidden="true" /> Résumé</Link>
+            <Link className={styles.secondary} href="/resume"><VscFilePdf aria-hidden="true" /> Resume</Link>
             <a className={styles.secondary} href="mailto:shubhsanghvi242@gmail.com"><VscMail aria-hidden="true" /> Email me</a>
           </div>
         </div>
@@ -24,12 +24,12 @@ export default function HomePage() {
           <p className={styles.fileLabel}>experience.md</p>
           <h2>From implementation<br />to impact.</h2>
           <div className={styles.result}>
-            <strong>65% higher throughput</strong>
-            <p>Amazon · Reworked sequential document-processing scripts into an asynchronous ECS pipeline using Kotlin coroutines.</p>
+            <strong>71% faster processing turnaround</strong>
+            <p>Amazon · Owned the architecture and implementation of an AWS-based I-9 document-processing pipeline, replacing manual handoffs with automated workflows.</p>
           </div>
           <div className={styles.result}>
-            <strong>20,000+ users supported</strong>
-            <p>Deloitte · Built CRM Analytics dashboards and data pipelines for client associates and managers.</p>
+            <strong>189 automated tests</strong>
+            <p>Applied AI Research · Built reproducible LLM evaluation infrastructure with controlled prompt experiments, response analysis, and scientific validation safeguards.</p>
           </div>
           <Link className={styles.textLink} href="/about">Read the experience behind the numbers <VscArrowRight aria-hidden="true" /></Link>
         </aside>

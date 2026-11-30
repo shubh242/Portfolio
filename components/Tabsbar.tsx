@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Tab from '@/components/Tab';
 import styles from '@/styles/Tabsbar.module.css';
 
-const primary = [{label:'Home', path:'/'}, {label:'Work', path:'/projects'}, {label:'Résumé', path:'/resume'}, {label:'Contact', path:'/contact'}];
+const primary = [{label:'Home', path:'/'}, {label:'Work', path:'/projects'}, {label:'Resume', path:'/resume'}, {label:'Contact', path:'/contact'}];
 const secondary = [{label:'About', path:'/about'}, {label:'Publications', path:'/publications'}, {label:'GitHub', path:'/github'}, {label:'Theme', path:'/settings'}];
 const Tabsbar = () => {
   const router = useRouter();

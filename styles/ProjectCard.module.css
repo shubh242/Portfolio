@@ -6,7 +6,9 @@
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; }
 .link { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem .8rem; min-height: 44px; border: 1px solid var(--accent-color); border-radius: 5px; color: var(--accent-color); font-size: 1rem; }
 .link:hover { text-decoration: underline; background: var(--main-bg); }
+.primaryLink { background: var(--accent-color); color: var(--main-bg); font-weight: 600; }
+.primaryLink:hover { background: var(--accent-color); color: var(--main-bg); }
+.metrics { margin-top: 1rem; font: .82rem/1.7 'JetBrains Mono', monospace; color: var(--text-color); opacity: .78; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .tags li { font: .8rem/1.5 'JetBrains Mono', monospace; padding: .2rem .5rem; background: var(--main-bg); border-radius: 3px; }
-.note { font-size: .9rem; line-height: 1.5; margin-top: .6rem; }
 @media (max-width: 600px) { .card { padding: 1.15rem; } .description { font-size: 1rem; } }

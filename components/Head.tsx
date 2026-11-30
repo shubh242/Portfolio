@@ -2,11 +2,11 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 const site = "https://shubhsanghvi.vercel.app";
 const descriptions: Record<string, string> = {
-  "/": "Shubh Sanghvi builds reliable backend systems and applied-AI tools. Explore experience at Amazon and Deloitte, engineering projects, and technical write-ups.",
-  "/projects": "Explore Shubh Sanghvi's work in incident-triage agents, LLM evaluation, distributed queues, and concurrency control, with source code and technical overviews.",
-  "/about": "Shubh Sanghvi's engineering experience at Amazon and Deloitte, computer science education at SJSU, and backend and applied-AI skills.",
+  "/": "Shubh Sanghvi is a software engineer focused on backend systems, cloud infrastructure, AI agents, and LLM evaluation, with experience at Amazon, Deloitte, and San José State University.",
+  "/projects": "Explore Shubh Sanghvi's work on a Slack incident-triage agent, a real-time voice troubleshooting assistant, LLM evaluation infrastructure, distributed queues, and concurrency control.",
+  "/about": "Shubh Sanghvi's production engineering experience at Amazon and Deloitte, current LLM evaluation and reproducibility research at San José State University, and backend and applied-AI skills.",
   "/contact": "Contact Shubh Sanghvi to discuss backend engineering roles, applied-AI projects, and technical collaborations.",
-  "/resume": "View and download Shubh Sanghvi's résumé: backend engineering, applied AI, and experience at Amazon and Deloitte.",
+  "/resume": "View and download Shubh Sanghvi's resume: backend engineering, applied AI, and experience at Amazon and Deloitte.",
   "/publications": "Peer-reviewed research co-authored by Shubh Sanghvi on machine learning for stock prediction and object detection for visually impaired users.",
   "/github": "Explore Shubh Sanghvi's GitHub repositories and open-source engineering activity.",
 };

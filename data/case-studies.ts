@@ -2,7 +2,7 @@ export interface CaseStudy {
   slug: string;
   title: string;
   summary: string;
-  repository: string;
+  repository?: string;
   focus: string;
   sections: { title: string; paragraphs: string[] }[];
 }
@@ -11,14 +11,29 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "agentforge",
     title: "AgentForge: evidence-driven incident investigation",
-    summary: "An MCP-backed investigation engine that combines a planning loop, tools, and retrieval to help assemble incident context.",
+    summary: "A Slack-native, MCP-backed investigation engine that combines a planning loop, tools, and retrieval to help assemble incident context.",
     repository: "https://github.com/shubh242/AgentForge",
     focus: "Tool orchestration · Retrieval · Backend engineering",
     sections: [
       { title: "The problem", paragraphs: ["Incident investigation requires connecting information from different sources. A plausible explanation is not enough: the investigation needs supporting evidence that an engineer can inspect."] },
       { title: "How the implementation is structured", paragraphs: ["The Python backend uses FastAPI and Pydantic, with an MCP server exposing investigation tools. A ReAct-style planning loop coordinates model reasoning with tool calls.", "Retrieval uses Qdrant-backed vector search with keyword fallbacks. Incident postmortems, service ownership, and documentation provide context for an investigation. Parallel tool dispatch and deduplication support the multi-tool workflow."] },
       { title: "Engineering considerations", paragraphs: ["Tool orchestration and retrieval solve different problems. Tools fetch context; retrieval helps locate relevant prior evidence. Keeping those responsibilities explicit makes the investigation easier to inspect than a single opaque model response.", "Retrieved evidence can be incomplete or unrelated. A useful report should distinguish an observed fact from a hypothesis and preserve links to supporting sources. A cited explanation is not, by itself, a verified root cause."] },
+      { title: "Evaluation and performance", paragraphs: ["The evaluation harness covers 20 incident scenarios and measures tool-call precision, recall, latency, and execution cost. Recorded benchmark measurements include 27.6 seconds mean latency and an average execution cost of $0.0017 per task.", "These are benchmark measurements, not claims about production incident-resolution time or customer adoption."] },
       { title: "Evidence and current limits", paragraphs: ["The linked repository is the implementation reference. This overview describes its structure; it does not claim a measured reduction in incident-resolution time, production adoption, or independently validated root-cause accuracy.", "The project is an investigation engine rather than a hosted public demo. Review the source for the current tool definitions and provider configuration."] },
+    ],
+  },
+  {
+    slug: "clinicops-copilot",
+    title: "ClinicOps Copilot: grounded voice troubleshooting",
+    summary: "A real-time voice and text assistant that turns equipment-troubleshooting questions into guidance grounded in device manuals and standard operating procedures.",
+    repository: "https://github.com/shubh242/clinicops-copilot",
+    focus: "Real-time interaction · Retrieval-augmented generation · Applied AI",
+    sections: [
+      { title: "The problem", paragraphs: ["Clinic staff often need to navigate device manuals and operating procedures while troubleshooting equipment issues. Finding relevant instructions during an incident can be slow and disruptive."] },
+      { title: "What I built", paragraphs: ["A real-time voice and text copilot that converts troubleshooting questions into structured guidance using Amazon Bedrock, Transcribe, Polly, and Socket.IO."] },
+      { title: "How it works", paragraphs: ["A retrieval-augmented generation pipeline searches device manuals and SOPs using FAISS, supplies relevant context to the model, and maintains conversational diagnostic state across interactions."] },
+      { title: "Engineering considerations", paragraphs: ["The system separates conversational interaction, document retrieval, and AI inference. This makes individual components easier to test and helps preserve context during multi-step troubleshooting."] },
+      { title: "Current scope", paragraphs: ["An AI-assisted equipment troubleshooting prototype combining voice interaction and retrieval-augmented guidance. Intended for technical demonstration rather than clinical decision-making."] },
     ],
   },
   {

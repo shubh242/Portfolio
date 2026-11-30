@@ -13,10 +13,14 @@ export interface Project {
   title: string;
   description: string;
   logo: string;
-  link: string;
+  /** Repository, paper, or other external source. Omit when no public source URL exists. */
+  link?: string;
+  demo?: string;
   slug: string;
   tags?: string[];
   caseStudy?: string;
+  /** Short, factual measurements shown as supporting detail, not headline claims. */
+  metrics?: string[];
 }
 
 export interface Repo {
