@@ -7,6 +7,8 @@ import {
 	VscTypeHierarchy,
 } from "react-icons/vsc";
 
+import posthog from "posthog-js";
+
 import { Repo } from "@/types";
 
 import styles from "@/styles/RepoCard.module.css";
@@ -48,6 +50,12 @@ const RepoCard = ({ repo }: RepoCardProps) => {
 						target="_blank"
 						rel="noopener noreferrer"
 						title="View Repository"
+						onClick={() =>
+							posthog.capture("repo_link_clicked", {
+								link_type: "repository",
+								repo_name: repo.name,
+							})
+						}
 					>
 						<VscGithubAlt className={styles.icon} />
 					</a>
@@ -57,6 +65,12 @@ const RepoCard = ({ repo }: RepoCardProps) => {
 							target="_blank"
 							rel="noopener noreferrer"
 							title="Visit Live Site"
+							onClick={() =>
+								posthog.capture("repo_link_clicked", {
+									link_type: "live_site",
+									repo_name: repo.name,
+								})
+							}
 						>
 							<VscLinkExternal className={styles.icon} />
 						</a>

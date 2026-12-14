@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import posthog from 'posthog-js';
 
 import styles from '@/styles/ThemeInfo.module.css';
 
@@ -13,6 +14,7 @@ const ThemeInfo = ({ icon, name, publisher, theme }: ThemeInfoProps) => {
   const setTheme = (theme: string) => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
+    posthog.capture('theme_changed', { theme });
   };
 
   return (

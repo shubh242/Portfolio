@@ -1,3 +1,4 @@
+import posthog from "posthog-js";
 import styles from "@/styles/ContactCode.module.css";
 
 const contactItems = [
@@ -32,7 +33,12 @@ const ContactCode = () => {
 			{contactItems.map((item, index) => (
 				<p className={styles.line} key={index}>
 					&nbsp;&nbsp;&nbsp;{item.social}:{" "}
-					<a href={item.href} target="_blank" rel="noopener">
+					<a
+						href={item.href}
+						target="_blank"
+						rel="noopener"
+						onClick={() => posthog.capture("contact_link_clicked", { channel: item.social })}
+					>
 						{item.link}
 					</a>
 					;
