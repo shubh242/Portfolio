@@ -1,3 +1,4 @@
+import posthog from "posthog-js";
 import styles from "@/styles/ResumePage.module.css";
 
 const ResumePage = () => {
@@ -12,6 +13,7 @@ const ResumePage = () => {
 						href={resumeUrl}
 						download="Shubh_Sanghvi_Resume.pdf"
 						className={styles.downloadButton}
+						onClick={() => posthog.capture("resume_downloaded")}
 					>
 						⬇ Download PDF
 					</a>
@@ -20,6 +22,7 @@ const ResumePage = () => {
 						target="_blank"
 						rel="noopener noreferrer"
 						className={styles.openButton}
+						onClick={() => posthog.capture("resume_opened_in_new_tab")}
 					>
 						Open in New Tab ↗
 					</a>
